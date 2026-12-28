@@ -1007,13 +1007,14 @@
       }
 
       // Create faces for the structure
-      if (groupName == "icosaOut" && shapeConf.faces) {
+//    if (groupName == "icosaOut" && shapeConf.faces) {
+      if (groupName == "icosa" && shapeConf.faces) {
         var reactiveState;
-//      if (shapeConf.assignFaceOpacity && azNuclet.conf.reactiveState) {
-//        var reactiveState = (azNuclet.conf.reactiveState[groupName]) ? azNuclet.conf.reactiveState[groupName].slice() : [];
-//        geometry.reactiveState = azNuclet.reactiveState = reactiveState;
-//        geometry.shapeConf = shapeConf;
-//      }
+        if (shapeConf.assignFaceOpacity && azNuclet.conf.reactiveState) {
+          var reactiveState = (azNuclet.conf.reactiveState[groupName]) ? azNuclet.conf.reactiveState[groupName].slice() : [];
+          geometry.reactiveState = azNuclet.reactiveState = reactiveState;
+          geometry.shapeConf = shapeConf;
+        }
 
         var faces = createGeometryFaces(
           groupName + 'Faces',

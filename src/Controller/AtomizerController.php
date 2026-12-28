@@ -35,8 +35,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 /**
  * Class AtomizerController.
  *
- * @package Drupal\atomizer\Controller
- */
+ * @package Drupal\atomizer\Contro;
+ **/
 class AtomizerController extends ControllerBase {
 
    /**

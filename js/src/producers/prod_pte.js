@@ -146,6 +146,7 @@
     };
 
     const applyScene = (scene) => {
+      if (scene.empty) return;
       for (let c in scene.script.classification) {
         if (scene.script.classification.hasOwnProperty(c)) {
           let group = scene.script.classification[c];
@@ -221,7 +222,8 @@
         viewer.scene.az = { nid: nid};
         setCellContent();
         scenes = node.scenes
-        applyScene(node.scenes[0]);
+//      applyScene(node.scenes[0]); // Revive code - James 11/20/2026
+//      applyScene([]);
         viewer.render();
         console.log(`createView: node is read in`) ;
       });

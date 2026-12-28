@@ -165,6 +165,10 @@
         let html = `
           <div class="symbol-large az-hidden" title="${element.name} - ${element.atomic_number}">${element.symbol}</div>
           <div class="symbol az-hidden">${element.symbol}</div>
+          <div class="symbol-valence az-hidden">
+             <div class="symbol-valence-symbol">${element.symbol}</div>
+             <div class="symbol-valence-valence">${valence_primary}</div>
+          </div>
           <div class="atomic-number az-hidden">${element.atomic_number}</div>
           <div class="valence-primary-xlg az-hidden">${valence_primary}</div>
           <div class="valence-primary-lg az-hidden">${valence_primary}</div>
@@ -181,12 +185,12 @@
             </div>
           `;
         }
-        html +=` 
+        html +=`
           <div class="popup az-hidden">
             <i class="close-button fas fa-times"></i>
-            <h5 class="popup-name">${element.symbol} - ${element.name}</h5> 
-            <div class="popup-atomic-number">Atomic Number: ${element.atomic_number}</div> 
-            <div class="popup-valence">Ox #: ${valence}</div> 
+            <h5 class="popup-name">${element.symbol} - ${element.name}</h5>
+            <div class="popup-atomic-number">Atomic Number: ${element.atomic_number}</div>
+            <div class="popup-valence">Ox #: ${valence}</div>
         `;
 
         if (element.num_isotopes) {
@@ -199,19 +203,19 @@
             let approvalClass = (isotope.field_approval_value == 'stats') ? 'disabled' : 'enabled';
             html += `
               <tr class="isotope ${approvalClass}">
-                <td><a 
-                  href="#" 
-                  class="atom-name stability-${isotope.name.toLowerCase()}" 
-                  data-nid="${isotope.nid}" 
+                <td><a
+                  href="#"
+                  class="atom-name stability-${isotope.name.toLowerCase()}"
+                  data-nid="${isotope.nid}"
                   data-stability="${isotope.name.toLowerCase()}"
                 >
                   ${isotope.title}
                 </a></td>
-                
-                <td><a 
-                  href="#" 
-                  class="atom-abundance" 
-                  data-nid="${isotope.nid}" 
+
+                <td><a
+                  href="#"
+                  class="atom-abundance"
+                  data-nid="${isotope.nid}"
                   data-stability="${isotope.name.toLowerCase()}"
                 >
                   ${abundance}

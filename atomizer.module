@@ -283,21 +283,6 @@ function atomizer_form_node_atomizer_validate (&$form, FormStateInterface $form_
 }
 
 /**
- * @param array $build
- * @param \Drupal\node\NodeInterface $node
- * @param $display
- * @param $view_mode
- */
-function atomizer_node_view(array &$build, EntityInterface $entity, $display, $view_mode) {
-//if ($node->getType() == 'book') {
-//  $build['#cache']['max-age'] = 0;
-//}
-//if ($node->getType() == 'atomizer' && $view_mode == 'atomizer') {
-//  $build['#cache']['max-age'] = 0;
-//}
-}
-
-/**
  * Implements hook_preprocess_HOOK() for block.html.twig.
  */
 function atomizer_preprocess_block(&$variables){
@@ -314,6 +299,7 @@ function atomizer_preprocess_node(&$variables) {
   $type = $node->getType();
   switch ($type) {
 
+    /*
     case 'atomizer':
       $variables['#cache']['max-age'] = 0;
       \Drupal::logger('atomizer')->notice('atomizer_preprocess_node:  node type ' . $type . ' nid ' . $nid);
@@ -328,6 +314,8 @@ function atomizer_preprocess_node(&$variables) {
 //      $atomizer_block = \Drupal\block\Entity\Block::load('atomizer_controls');
         $atomizer_block = \Drupal\block\Entity\Block::load('my_olivero_atomizerblockcontrolsandviewerinoneblock');
 
+
+
         if (!empty($atomizer_block)) {
           // Read in the configuration file and save it back into the block for use later.
           $configFile = $node->field_configuration_file->value;
@@ -338,23 +326,21 @@ function atomizer_preprocess_node(&$variables) {
           $atomizer_block->getPlugin()->setConfigurationValue('atomizer_configuration', $atomizerConfig);
           $atomizer_block->save();
 
-          /*
-          if (!$node->field_episode->isEmpty()) {
-            $eid = $node->field_episode->target_id;
-            $episode = Node::load($eid);
-            foreach($episode->field_scenes->getValue() as $scene) {
-              $pid = $scene['target_id']; // get scene id;
-              $scene = \Drupal::entityTypeManager()->getStorage('paragraph')->load($pid);
-              $atomizerConfig['scenes'][] = [
-                'title' => $scene->field_title->value,
-                'script' => $scene->field_script->value,
-                'description' => $scene->field_description->value,
-              ];
-            }
-          } */
+//        if (!$node->field_episode->isEmpty()) {
+//          $eid = $node->field_episode->target_id;
+//          $episode = Node::load($eid);
+//          foreach($episode->field_scenes->getValue() as $scene) {
+//            $pid = $scene['target_id']; // get scene id;
+//            $scene = \Drupal::entityTypeManager()->getStorage('paragraph')->load($pid);
+//            $atomizerConfig['scenes'][] = [
+//              'title' => $scene->field_title->value,
+//              'script' => $scene->field_script->value,
+//              'description' => $scene->field_description->value,
+//            ];
+//          }
+//        }
 
           $variables['atomizer_id'] = $atomizerConfig['atomizerId'];
-
           $blockManager = \Drupal::service('plugin.manager.block');
           $variables['content']['atomizer_block'] = $blockManager->createInstance('atomizer_block', [
             'atomizerId' => $atomizerConfig['atomizerId'],
@@ -364,6 +350,47 @@ function atomizer_preprocess_node(&$variables) {
           ])->build();
 //        $variables['content']['atomizer_block'] = $view->view($atomizer_block);
         }
+      }
+      break;
+      */
+
+    case 'atomizer':
+      $variables['#cache']['max-age'] = 0;
+      \Drupal::logger('atomizer')->notice('atomizer_preprocess_node:  node type ' . $type . ' nid ' . $nid);
+
+      // Read in configuration yml file
+      if (!empty($node->field_configuration_file)) {
+        \Drupal::logger('atomizer')->notice('atomizer_preprocess_node:  has field_configuration_file');
+
+        $configFile = $node->field_configuration_file->value;
+        \Drupal::logger('atomizer')->notice('atomizer_preprocess_node: configFile ' . $configFile . '  nid ' . $nid);
+        $module_path = DRUPAL_ROOT . '/' . \Drupal::service('extension.path.resolver')->getPath('module', 'atomizer');
+        $atomizerConfig = Yaml::decode(file_get_contents($module_path . '/config/producers/' . $configFile));
+        $atomizerConfig['filename'] = $configFile;
+
+        /*
+        if (!$node->field_episode->isEmpty()) {
+          $eid = $node->field_episode->target_id;
+          $episode = Node::load($eid);
+          foreach($episode->field_scenes->getValue() as $scene) {
+            $pid = $scene['target_id']; // get scene id;
+            $scene = \Drupal::entityTypeManager()->getStorage('paragraph')->load($pid);
+            $atomizerConfig['scenes'][] = [
+              'title' => $scene->field_title->value,
+              'script' => $scene->field_script->value,
+              'description' => $scene->field_description->value,
+            ];
+          }
+        } */
+
+        $variables['atomizer_id'] = $atomizerConfig['atomizerId'];
+        $blockManager = \Drupal::service('plugin.manager.block');
+        $variables['content']['atomizer_block'] = $blockManager->createInstance('atomizer_block', [
+          'atomizerId' => $atomizerConfig['atomizerId'],
+          'controlFile' => $atomizerConfig['controlFile'],
+          'atomizerConfig' => $atomizerConfig,
+          'atomizerFile' => $configFile,
+        ])->build();
       }
       break;
   } // switch ($type)

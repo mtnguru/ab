@@ -126,12 +126,16 @@ $atom-bg-color: #001133;
 //  font-family: monospace;
     //    font-weight: bold;
 
-    image-primary {
+    .image-primary {
       border: 0;
       img {
         display: block;
-        width: 135px;
-        height: 128px;
+        margin: 0;
+        max-width: 100%;
+        border-radius: 8px;
+        height: auto;
+//      width: 135px;
+//      height: 128px;
       }
     }
 
@@ -160,6 +164,15 @@ $atom-bg-color: #001133;
       left: 0px;
       right: 0px;
       font-size: 70px;
+      text-shadow: 0px 0px 2px black;
+    }
+
+    .symbol-valence .symbol-valence-symbol{
+      position: absolute;
+      top: -10px;
+      left: 0px;
+      right: 0px;
+      font-size: 60px;
       text-shadow: 0px 0px 2px black;
     }
 
@@ -218,6 +231,25 @@ $atom-bg-color: #001133;
       right: 0;
       left: 0;
       font-size: 54px;
+      line-height: 1;
+      span {
+        margin: 0 1px;
+      }
+      .primary {
+        color: $color-orange;
+        font-weight: bold;
+      }
+      .secondary {
+        //      color: lightgrey;
+      }
+    }
+
+    .symbol-valence .symbol-valence-valence{
+      position: absolute;
+      top: 63px;
+      right: 0;
+      left: 0;
+      font-size: 50px;
       line-height: 1;
       span {
         margin: 0 1px;

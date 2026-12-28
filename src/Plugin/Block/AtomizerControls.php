@@ -26,7 +26,7 @@ class AtomizerControls extends BlockBase {
       '#default_value' => isset($this->configuration['atomizerId']) ? $this->configuration['atomizerId'] : 'Atomizer',
     );
 
-    $module_path = DRUPAL_ROOT . '/' . \Drupal::service('extension.path.resolver')->getPath('module', 'atomizer'); 
+    $module_path = DRUPAL_ROOT . '/' . \Drupal::service('extension.path.resolver')->getPath('module', 'atomizer');
     $control_files = \Drupal::service('file_system')->scanDirectory($module_path . '/config/controls', '/\.yml/');
     foreach ($control_files as $file) {
       $control_options[$file->filename] = $file->name;
@@ -76,6 +76,7 @@ class AtomizerControls extends BlockBase {
         ),
       ),
     );
+    $render['#attached']['library'][] = 'lp_fontawesome/fontawesome';
     return $render;
   }
 }

@@ -133,7 +133,10 @@ class AtomizerInit {
       $eid = $atom->field_element_target_id;
       if (!empty($elements[$eid])) {
         $elements[$eid]['isotopes'][] = $atom;
-        $isobars[$atom->field_protons_value][] = $atom;
+        // Only group as isobar if protons is set
+        if ($atom->field_protons_value !== null) {
+          $isobars[$atom->field_protons_value][] = $atom;
+        }
         if (empty($elements[$eid]['numIsotopes'])) {
           $elements[$eid]['numIsotopes'] = 1;
         } else {
@@ -143,7 +146,11 @@ class AtomizerInit {
     }
 
     foreach ($atoms as $atom) {
-      $atom->isobars = $isobars[$atom->field_protons_value];
+      if ($atom->field_protons_value !== null) {
+        $atom->isobars = $isobars[$atom->field_protons_value];
+      } else {
+        $atom->isobars = [];   // or null, depending on what the rest of the code expects
+      }
     }
 
     // Create render array of elements and their isotopes.
@@ -476,6 +483,7 @@ class AtomizerInit {
       }
     }
 
+    $build['#attached']['library'][] = 'lp_fontawesome/fontawesome';
     return $build;
   }
 }

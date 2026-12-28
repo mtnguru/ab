@@ -237,7 +237,7 @@ class AtomizerControlBlock {
               'title' => $controlConf[0],
             ],
           ];
-          $containerClasses[] = 'fa';
+          $containerClasses[] = 'fas';
           $containerClasses[] = $controlConf[2]['font-awesome'];
           $addValue = TRUE;
         }
@@ -486,7 +486,7 @@ class AtomizerControlBlock {
             $control['label'] = ['#markup' => $controlConf[2]['label']];
           }
           $containerClasses[] = 'az-button';
-          $containerClasses[] = 'fa';
+          $containerClasses[] = 'fas';
           $containerClasses[] = $controlConf[2]['font-awesome'];
         }
       }

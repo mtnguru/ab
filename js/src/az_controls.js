@@ -624,6 +624,7 @@
       controls.zoomSpeed =     .8;
       controls.panSpeed =      .5;
       controls.dampingFactor=  .3;
+      controls.enableRotate =   true;
 
       controls.keys = [65, 83, 68];
       controls.addEventListener('change', function (event) {
@@ -649,7 +650,7 @@
       let controls = new THREE.TrackballControls(object, renderer.domElement);
       controls.minDistance = 100;
       controls.maxDistance = 8000;
-      controls.noRotate =   true;
+      controls.enableRotate =   false;
 
       controls.keys = [65, 83, 68];
       controls.addEventListener('change', function (event) {
